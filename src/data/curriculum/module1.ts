@@ -1,0 +1,283 @@
+import { defineLesson, type Module } from './core';
+
+export const MODULE_1: Module = {
+  id: 'module-1',
+  number: 1,
+  title: 'First Contact',
+  hanziTitle: '初次见面',
+  pinyinTitle: 'chū cì jiàn miàn',
+  tagline: 'Say who you are and ask simple questions.',
+  description: 'Use pronouns, 是 shì, and 叫 jiào to introduce yourself. Ask names, nationalities, and yes/no questions.',
+  accent: '#38BDF8',
+  lessons: [
+    defineLesson({
+      id: 'module-1-lesson-1',
+      moduleId: 'module-1',
+      title: 'I, You, He, She',
+      hanziTitle: '人称代词',
+      description: 'Meet the pronouns and add 们 men to talk about more than one person.',
+      vocab: [
+        { hanzi: '我', pinyin: 'wǒ', english: 'I; me', example: { hanzi: '我是老师。', pinyin: 'wǒ shì lǎo shī', english: 'I am a teacher.' } },
+        { hanzi: '你', pinyin: 'nǐ', english: 'you', example: { hanzi: '你好！', pinyin: 'nǐ hǎo', english: 'Hello!' } },
+        { hanzi: '他', pinyin: 'tā', english: 'he; him', example: { hanzi: '他很忙。', pinyin: 'tā hěn máng', english: 'He is very busy.' } },
+        { hanzi: '她', pinyin: 'tā', english: 'she; her', note: '她 is pronounced exactly like 他 tā. The woman radical 女 shows that it means “she”.', example: { hanzi: '她是老师。', pinyin: 'tā shì lǎo shī', english: 'She is a teacher.' } },
+        { hanzi: '我们', pinyin: 'wǒ men', english: 'we; us', literal: 'I · plural', example: { hanzi: '我们是老师。', pinyin: 'wǒ men shì lǎo shī', english: 'We are teachers.' } },
+        { hanzi: '他们', pinyin: 'tā men', english: 'they; them', literal: 'he · plural', note: '他们 can mean a group of men or a mixed group. 她们 tā men means a group of women only.', example: { hanzi: '他们很忙。', pinyin: 'tā men hěn máng', english: 'They are very busy.' } },
+      ],
+      concepts: [
+        {
+          hanzi: '我 · 你 · 他 · 她',
+          pinyin: 'wǒ · nǐ · tā · tā',
+          literal: 'I · you · he · she',
+          english: 'Three sounds cover I, you, he, and she.',
+          note: 'Spoken Mandarin uses the same sound tā for 他 (he), 她 (she), and 它 (it, for things). The written character shows the meaning. 我 wǒ and 你 nǐ are 3rd tone; 他 and 她 are 1st tone.',
+          example: { hanzi: '她是老师。', pinyin: 'tā shì lǎo shī', english: 'She is a teacher.' },
+        },
+        {
+          hanzi: '我们 · 你们 · 他们',
+          pinyin: 'wǒ men · nǐ men · tā men',
+          literal: 'I plural · you plural · he plural',
+          english: 'We / us · you (plural) · they / them.',
+          note: '们 men is a plural suffix for people. It is neutral tone: short and light. 我们 is “we” or “us”; 你们 is “you” when speaking to more than one person; 他们 is “they”.',
+          example: { hanzi: '我们是老师。', pinyin: 'wǒ men shì lǎo shī', english: 'We are teachers.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 2 },
+        {
+          kind: 'custom',
+          audio: { hanzi: '他们', pinyin: 'tā men', english: 'they; them' },
+          options: [{ pinyin: 'tā men' }, { pinyin: 'tā mén' }, { pinyin: 'tǎ men' }, { pinyin: 'tà men' }],
+          correctIndex: 0,
+          prompt: 'Listen. Which Pinyin matches what you hear?',
+          explanation: '他 tā is 1st tone. 们 men is neutral: short and light, with no tone mark.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'We are teachers.',
+          parts: [
+            { hanzi: '我们', pinyin: 'wǒ men' },
+            { hanzi: '是', pinyin: 'shì' },
+            { hanzi: '老师', pinyin: 'lǎo shī' },
+          ],
+          punctuation: '。',
+          note: '老师 (lǎo shī) means “teacher”. 们 men is neutral tone.',
+        },
+      ],
+      matchIndices: [0, 1, 2, 3],
+      dialogue: {
+        line: { hanzi: '你好！我是李老师。', pinyin: 'nǐ hǎo! wǒ shì Lǐ lǎo shī.', english: 'Hello! I am Teacher Li.' },
+        options: [
+          { hanzi: '你好，李老师。我是 Anna。', pinyin: 'nǐ hǎo, Lǐ lǎo shī. wǒ shì Anna.', english: 'Hello, Teacher Li. I am Anna.' },
+          { hanzi: '再见！', pinyin: 'zài jiàn!', english: 'Goodbye!' },
+          { hanzi: '谢谢！', pinyin: 'xiè xie!', english: 'Thank you!' },
+          { hanzi: '他是谁？', pinyin: 'tā shì shéi?', english: 'Who is he?' },
+        ],
+        correctIndex: 0,
+        explanation: 'Greet the teacher back with 你好, then give your name with 我是… (wǒ shì…, “I am…”).',
+      },
+    }),
+
+    defineLesson({
+      id: 'module-1-lesson-2',
+      moduleId: 'module-1',
+      title: 'To Be & To Be Called',
+      hanziTitle: '是 和 叫',
+      description: 'Say who you are with 是 shì and ask names with 叫 jiào.',
+      vocab: [
+        { hanzi: '叫', pinyin: 'jiào', english: 'to be called', example: { hanzi: '我叫玛丽。', pinyin: 'wǒ jiào Mǎ Lì.', english: 'My name is Mary.' } },
+        { hanzi: '名字', pinyin: 'míng zi', english: 'name', example: { hanzi: '我的名字', pinyin: 'wǒ de míng zi', english: 'my name' }, note: '的 de is a neutral-tone particle that shows possession: 我的名字 = my name.' },
+        { hanzi: '老师', pinyin: 'lǎo shī', english: 'teacher', example: { hanzi: '李老师', pinyin: 'Lǐ lǎo shī', english: 'Teacher Li' } },
+        { hanzi: '同学', pinyin: 'tóng xué', english: 'classmate', example: { hanzi: '我的同学', pinyin: 'wǒ de tóng xué', english: 'my classmate' } },
+        { hanzi: '谁', pinyin: 'shéi', english: 'who', note: '谁 is often pronounced shéi in speech; shuí is also accepted.', example: { hanzi: '他是谁？', pinyin: 'tā shì shéi?', english: 'Who is he?' } },
+        { hanzi: '什么', pinyin: 'shén me', english: 'what', example: { hanzi: '你叫什么名字？', pinyin: 'nǐ jiào shén me míng zi?', english: 'What is your name?' }, note: '什么 shén me means “what”. 么 me is neutral tone.' },
+      ],
+      concepts: [
+        {
+          hanzi: '我是老师。',
+          pinyin: 'wǒ shì lǎo shī',
+          literal: 'I · to be · teacher',
+          english: 'I am a teacher.',
+          note: '是 shì links two nouns: A + 是 + B. One word covers “am”, “is”, and “are”. Do not use 是 with adjectives: “I am fine” is 我很好 (wǒ hěn hǎo), with no 是.',
+          example: { hanzi: '他是我的同学。', pinyin: 'tā shì wǒ de tóng xué.', english: 'He is my classmate.' },
+        },
+        {
+          hanzi: '你叫什么名字？',
+          pinyin: 'nǐ jiào shén me míng zi',
+          literal: 'you · called · what · name',
+          english: 'What is your name?',
+          note: '叫 jiào means “to be called”: 我叫… (wǒ jiào…) = “My name is…”. 什么 shén me means “what”, and 名字 míng zi means “name”.',
+          example: { hanzi: '我叫玛丽。', pinyin: 'wǒ jiào Mǎ Lì.', english: 'My name is Mary.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 1 },
+        { kind: 'tone', vocabIndex: 0 },
+      ],
+      builders: [
+        {
+          promptEnglish: 'My name is Mary.',
+          parts: [
+            { hanzi: '我', pinyin: 'wǒ' },
+            { hanzi: '叫', pinyin: 'jiào' },
+            { hanzi: '玛丽', pinyin: 'Mǎ Lì' },
+          ],
+          punctuation: '。',
+          note: '叫 jiào = “to be called”. Literally: “I am-called Mary.”',
+        },
+      ],
+      matchIndices: [0, 1, 2, 3],
+      dialogue: {
+        line: { hanzi: '你叫什么名字？', pinyin: 'nǐ jiào shén me míng zi?', english: 'What is your name?' },
+        options: [
+          { hanzi: '我叫 Anna。你呢？', pinyin: 'wǒ jiào Anna. nǐ ne?', english: 'My name is Anna. And you?' },
+          { hanzi: '我是老师。', pinyin: 'wǒ shì lǎo shī.', english: 'I am a teacher.' },
+          { hanzi: '他叫什么？', pinyin: 'tā jiào shén me?', english: 'What is he called?' },
+          { hanzi: '谢谢你。', pinyin: 'xiè xie nǐ.', english: 'Thank you.' },
+        ],
+        correctIndex: 0,
+        explanation: 'Answer with 我叫 + your name. 你呢？ (nǐ ne?) bounces the question back: “And you?”',
+      },
+    }),
+
+    defineLesson({
+      id: 'module-1-lesson-3',
+      moduleId: 'module-1',
+      title: 'Questions with 吗 ma & 呢 ne',
+      hanziTitle: '吗 和 呢',
+      description: 'Turn any statement into a yes/no question with 吗 ma, and bounce it back with 呢 ne.',
+      vocab: [
+        { hanzi: '吗', pinyin: 'ma', english: 'yes/no question particle', note: 'Put 吗 at the end of a statement to make a yes/no question. It has no tone mark and is always light and short.', example: { hanzi: '你好吗？', pinyin: 'nǐ hǎo ma?', english: 'How are you?' } },
+        { hanzi: '呢', pinyin: 'ne', english: 'and…? / what about…?', note: '呢 bounces the same question back without repeating it: 你呢？ = “And you?”', example: { hanzi: '你呢？', pinyin: 'nǐ ne?', english: 'And you?' } },
+        { hanzi: '对', pinyin: 'duì', english: 'right; correct', example: { hanzi: '对，我是老师。', pinyin: 'duì, wǒ shì lǎo shī.', english: 'Right, I am a teacher.' } },
+        { hanzi: '不对', pinyin: 'bú duì', english: 'not right; wrong', literal: 'not · right', note: 'Written bù duì. 不 becomes bú (2nd tone) before the 4th tone duì.', example: { hanzi: '不对，他不是老师。', pinyin: 'bú duì, tā bú shì lǎo shī.', english: 'No, he is not a teacher.' } },
+        { hanzi: '好的', pinyin: 'hǎo de', english: 'okay; all right', example: { hanzi: '好的，谢谢。', pinyin: 'hǎo de, xiè xie.', english: 'Okay, thank you.' } },
+      ],
+      concepts: [
+        {
+          hanzi: '你好吗？',
+          pinyin: 'nǐ hǎo ma',
+          literal: 'you · good · question',
+          english: 'How are you? / Are you well?',
+          note: 'Take a statement — 你好 (nǐ hǎo) — and add 吗 ma at the end. The word order does not change. Answer with the verb: 好 (hǎo, fine) or 不好 (bù hǎo, not fine). With 是: 是 (shì, yes) or 不是 (bú shì, no).',
+          example: { hanzi: '你是老师吗？', pinyin: 'nǐ shì lǎo shī ma?', english: 'Are you a teacher?' },
+        },
+        {
+          hanzi: '我很好，你呢？',
+          pinyin: 'wǒ hěn hǎo, nǐ ne',
+          literal: 'I · very · good, you · and?',
+          english: 'I am fine, and you?',
+          note: '呢 ne means “and…?” or “what about…?”. Put it after a noun or pronoun to ask the same question again without repeating it. 我很好 (wǒ hěn hǎo) = “I am fine / very good”.',
+          example: { hanzi: '我很好，你呢？', pinyin: 'wǒ hěn hǎo, nǐ ne?', english: 'I am fine, and you?' },
+        },
+      ],
+      listening: [
+        { kind: 'tone', vocabIndex: 2 },
+        {
+          kind: 'custom',
+          audio: { hanzi: '你好吗？', pinyin: 'nǐ hǎo ma', english: 'How are you?' },
+          options: [{ pinyin: 'nǐ hǎo ma' }, { pinyin: 'nǐ hǎo ne' }, { pinyin: 'nǐ hǎo' }, { pinyin: 'nǐ ma hǎo' }],
+          correctIndex: 0,
+          prompt: 'Listen. Which Pinyin matches what you hear?',
+          explanation: '吗 ma sits at the end of the sentence and is neutral tone: nǐ hǎo ma.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'Are you a teacher?',
+          parts: [
+            { hanzi: '你', pinyin: 'nǐ' },
+            { hanzi: '是', pinyin: 'shì' },
+            { hanzi: '老师', pinyin: 'lǎo shī' },
+            { hanzi: '吗', pinyin: 'ma' },
+          ],
+          punctuation: '？',
+          note: 'Add 吗 ma to the end of the statement 你是老师 to make a yes/no question.',
+        },
+      ],
+      matchIndices: [0, 1, 2, 4],
+      dialogue: {
+        line: { hanzi: '我很好，谢谢。你呢？', pinyin: 'wǒ hěn hǎo, xiè xie. nǐ ne?', english: 'I am fine, thank you. And you?' },
+        options: [
+          { hanzi: '我也很好。', pinyin: 'wǒ yě hěn hǎo.', english: 'I am fine too. / I am also very good.' },
+          { hanzi: '你好吗？', pinyin: 'nǐ hǎo ma?', english: 'How are you?' },
+          { hanzi: '是的。', pinyin: 'shì de.', english: 'Yes.' },
+          { hanzi: '再见。', pinyin: 'zài jiàn.', english: 'Goodbye.' },
+        ],
+        correctIndex: 0,
+        explanation: '我也很好 (wǒ yě hěn hǎo) = “I am fine too.” 也 yě means “also”.',
+      },
+    }),
+
+    defineLesson({
+      id: 'module-1-lesson-4',
+      moduleId: 'module-1',
+      title: 'Where Are You From?',
+      hanziTitle: '你是哪国人？',
+      description: 'Talk about countries and nationalities with 哪 nǎ, 国 guó, and 人 rén.',
+      vocab: [
+        { hanzi: '哪', pinyin: 'nǎ', english: 'which', note: '哪 nǎ is 3rd tone. Do not confuse it with 那 nà (4th tone), “that”.', example: { hanzi: '你是哪国人？', pinyin: 'nǐ shì nǎ guó rén?', english: 'Where are you from?' } },
+        { hanzi: '国', pinyin: 'guó', english: 'country', example: { hanzi: '中国', pinyin: 'zhōng guó', english: 'China' } },
+        { hanzi: '人', pinyin: 'rén', english: 'person; people', example: { hanzi: '中国人', pinyin: 'zhōng guó rén', english: 'Chinese person' } },
+        { hanzi: '美国', pinyin: 'měi guó', english: 'United States', literal: 'beautiful · country', example: { hanzi: '美国人', pinyin: 'měi guó rén', english: 'American (person)' } },
+        { hanzi: '英国', pinyin: 'yīng guó', english: 'United Kingdom', literal: 'hero · country', example: { hanzi: '英国人', pinyin: 'yīng guó rén', english: 'British person' } },
+        { hanzi: '中国', pinyin: 'zhōng guó', english: 'China', literal: 'middle · country', example: { hanzi: '中国人', pinyin: 'zhōng guó rén', english: 'Chinese person' } },
+      ],
+      concepts: [
+        {
+          hanzi: '你是哪国人？',
+          pinyin: 'nǐ shì nǎ guó rén',
+          literal: 'you · are · which · country · person',
+          english: 'Where are you from? (Which country are you from?)',
+          note: '哪 nǎ = which; 国 guó = country; 人 rén = person. Literally: “You are which-country person?” Answer with 我是…人 (wǒ shì … rén): 我是美国人 (I am American).',
+          example: { hanzi: '我是美国人。', pinyin: 'wǒ shì měi guó rén.', english: 'I am American.' },
+        },
+        {
+          hanzi: '中国 · 美国 · 英国',
+          pinyin: 'zhōng guó · měi guó · yīng guó',
+          literal: 'middle country · beautiful country · hero country',
+          english: 'China · United States · United Kingdom.',
+          note: 'These country names are flattering nicknames: 中国 “middle kingdom”, 美国 “beautiful country”, 英国 “hero country”. Add 人 rén for a person: 中国人, 美国人, 英国人. 哪 nǎ (3rd tone) means “which”; 那 nà (4th tone) means “that”.',
+          example: { hanzi: '她是英国人。', pinyin: 'tā shì yīng guó rén.', english: 'She is British.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 4 },
+        {
+          kind: 'custom',
+          audio: { hanzi: '你是哪国人？', pinyin: 'nǐ shì nǎ guó rén', english: 'Where are you from?' },
+          options: [{ pinyin: 'nǐ shì nǎ guó rén' }, { pinyin: 'nǐ shì nà guó rén' }, { pinyin: 'nǐ shì nǎ guō rén' }, { pinyin: 'nǐ shì nǎ guǒ rén' }],
+          correctIndex: 0,
+          prompt: 'Listen. Which Pinyin matches what you hear?',
+          explanation: 'nǎ is 3rd tone (“which”); nà is 4th tone (“that”). guó and rén are both 2nd tone.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'I am American.',
+          parts: [
+            { hanzi: '我', pinyin: 'wǒ' },
+            { hanzi: '是', pinyin: 'shì' },
+            { hanzi: '美国', pinyin: 'měi guó' },
+            { hanzi: '人', pinyin: 'rén' },
+          ],
+          punctuation: '。',
+          note: '美国 měi guó + 人 rén = 美国人, “American person”.',
+        },
+      ],
+      matchIndices: [1, 2, 3, 4],
+      dialogue: {
+        line: { hanzi: '你是哪国人？', pinyin: 'nǐ shì nǎ guó rén?', english: 'Where are you from?' },
+        options: [
+          { hanzi: '我是英国人。你呢？', pinyin: 'wǒ shì yīng guó rén. nǐ ne?', english: 'I am British. And you?' },
+          { hanzi: '他是美国人。', pinyin: 'tā shì měi guó rén.', english: 'He is American.' },
+          { hanzi: '我很好。', pinyin: 'wǒ hěn hǎo.', english: 'I am fine.' },
+          { hanzi: '你叫什么？', pinyin: 'nǐ jiào shén me?', english: 'What is your name?' },
+        ],
+        correctIndex: 0,
+        explanation: 'Answer with 我是 + country + 人: 我是英国人 (I am British). Add 你呢？ to ask “And you?”',
+      },
+    }),
+  ],
+};
