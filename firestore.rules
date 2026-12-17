@@ -1,0 +1,141 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isNonNegativeInt(value) {
+      return value is int && value >= 0;
+    }
+
+    function isNonNegativeNumber(value) {
+      return (value is int || value is float) && value >= 0;
+    }
+
+    function validSettings(settings) {
+      return settings is map
+        && settings.keys().hasOnly(['displayMode', 'showToneColors', 'soundEffects', 'speechRate'])
+        && settings.keys().hasAll(['displayMode', 'showToneColors', 'soundEffects', 'speechRate'])
+        && settings.displayMode in ['full', 'pinyin', 'immersion']
+        && settings.showToneColors is bool
+        && settings.soundEffects is bool
+        && (settings.speechRate == 1 || settings.speechRate == 0.65);
+    }
+
+    function validProfile(data) {
+      return data.keys().hasOnly([
+          'displayName', 'email', 'photoURL', 'xp', 'streak',
+          'lastActiveDate', 'settings', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'displayName', 'email', 'photoURL', 'xp', 'streak',
+          'lastActiveDate', 'settings', 'createdAt'
+        ])
+        && data.displayName is string
+        && data.displayName.size() <= 80
+        && (data.email == null || (data.email is string && data.email.size() <= 254))
+        && (data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 2048))
+        && isNonNegativeInt(data.xp)
+        && isNonNegativeInt(data.streak)
+        && (data.lastActiveDate == null || (data.lastActiveDate is string && data.lastActiveDate.size() == 10))
+        && validSettings(data.settings)
+        && data.createdAt is timestamp;
+    }
+
+    function validProgress(data, lessonId) {
+      return data.keys().hasOnly([
+          'lessonId', 'moduleId', 'completed', 'bestAccuracy', 'attempts', 'completedAt'
+        ])
+        && data.keys().hasAll([
+          'lessonId', 'moduleId', 'completed', 'bestAccuracy', 'attempts', 'completedAt'
+        ])
+        && data.lessonId == lessonId
+        && data.lessonId is string
+        && data.moduleId is string
+        && data.completed is bool
+        && (data.bestAccuracy is int || data.bestAccuracy is float)
+        && data.bestAccuracy >= 0
+        && data.bestAccuracy <= 100
+        && isNonNegativeInt(data.attempts)
+        && (data.completedAt == null || data.completedAt is timestamp);
+    }
+
+    function validSrsCard(data, cardId) {
+      return data.keys().hasOnly([
+          'cardId', 'hanzi', 'pinyin', 'english', 'tonePattern',
+          'interval', 'easeFactor', 'repetitions', 'nextReviewAt', 'lastReviewedAt'
+        ])
+        && data.keys().hasAll([
+          'cardId', 'hanzi', 'pinyin', 'english', 'tonePattern',
+          'interval', 'easeFactor', 'repetitions', 'nextReviewAt', 'lastReviewedAt'
+        ])
+        && data.cardId == cardId
+        && data.hanzi is string
+        && data.hanzi.size() > 0
+        && data.pinyin is string
+        && data.pinyin.size() > 0
+        && data.english is string
+        && data.english.size() > 0
+        && data.tonePattern is string
+        && isNonNegativeNumber(data.interval)
+        && isNonNegativeNumber(data.easeFactor)
+        && data.easeFactor >= 1.3
+        && isNonNegativeInt(data.repetitions)
+        && data.nextReviewAt is timestamp
+        && (data.lastReviewedAt == null || data.lastReviewedAt is timestamp);
+    }
+
+    function validDailyLog(data, dateId) {
+      return data.keys().hasOnly(['date', 'xpEarned', 'lessonsCompleted', 'cardsReviewed'])
+        && data.keys().hasAll(['date', 'xpEarned', 'lessonsCompleted', 'cardsReviewed'])
+        && data.date == dateId
+        && data.date is string
+        && data.date.size() == 10
+        && isNonNegativeInt(data.xpEarned)
+        && isNonNegativeInt(data.lessonsCompleted)
+        && isNonNegativeInt(data.cardsReviewed);
+    }
+
+    function validToneStats(data) {
+      return data.keys().hasOnly(['correct', 'total', 'updatedAt'])
+        && data.keys().hasAll(['correct', 'total', 'updatedAt'])
+        && isNonNegativeInt(data.correct)
+        && isNonNegativeInt(data.total)
+        && data.correct <= data.total
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validProfile(request.resource.data);
+
+      match /progress/{lessonId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validProgress(request.resource.data, lessonId);
+      }
+
+      match /srs_cards/{cardId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validSrsCard(request.resource.data, cardId);
+      }
+
+      match /daily_logs/{dateId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validDailyLog(request.resource.data, dateId);
+      }
+
+      match /tone_stats/{statId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && statId == 'overall' && validToneStats(request.resource.data);
+      }
+    }
+
+    // Everything not matched above is closed by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
