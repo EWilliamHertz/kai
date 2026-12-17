@@ -9,7 +9,7 @@ Huang is a Mandarin learning app for English speakers by Hatake IT. It teaches t
 ## Local setup
 
 ```bash
-npm ci
+npm install
 cp .env.local.example .env.local   # optional: fill in Firebase web app values
 npm run dev
 ```
@@ -52,6 +52,6 @@ Deployment from CI needs a `FIREBASE_TOKEN` secret created with `npx firebase-to
 - `src/components/learning/` — lesson card types, tone contour, flashcards, sentence builder, matching, dialogue check
 - `src/components/layout/` — app shell, sidebar, mobile nav, auth modal
 - `src/context/AuthContext.tsx` — Firebase auth plus guest mode
-- `src/data/` — curriculum (6 modules, 21 lessons, 148 cards, 120 words) and Pinyin chart data
+- `src/data/` — curriculum (6 modules, 21 lessons, 148 cards, 120 words) in `src/data/curriculum/` and Pinyin chart data
 - `src/lib/` — SRS scheduler, progress, audio, Firebase and Firestore helpers
 - `firestore.rules` — per-user Firestore security rules
