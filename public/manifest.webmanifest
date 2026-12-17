@@ -1,0 +1,18 @@
+{
+  "name": "Huang (黄) — Learn Mandarin for English Speakers",
+  "short_name": "Huang",
+  "description": "Huang (黄) teaches Mandarin to English speakers with color-coded tones, clear Pinyin, interactive lessons, and real spaced repetition. By Hatake IT.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
