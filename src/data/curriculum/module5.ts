@@ -1,0 +1,226 @@
+import { defineLesson, type Module } from './core';
+
+export const MODULE_5: Module = {
+  id: 'module-5',
+  number: 5,
+  title: 'Core Sentence Patterns',
+  hanziTitle: '核心句型',
+  pinyinTitle: 'hé xīn jù xíng',
+  tagline: 'Put the pieces together.',
+  description: 'Master time and place word order, choose between 不 bù and 没有 méi yǒu, and mark completed actions with 了 le.',
+  accent: '#F59E0B',
+  lessons: [
+    defineLesson({
+      id: 'module-5-lesson-1',
+      moduleId: 'module-5',
+      title: 'Time, Place, Verb',
+      hanziTitle: '语序',
+      description: 'Build natural Mandarin sentences: put the time and the place before the verb.',
+      vocab: [
+        { hanzi: '每天', pinyin: 'měi tiān', english: 'every day', literal: 'every · day', example: { hanzi: '我每天喝咖啡。', pinyin: 'wǒ měi tiān hē kā fēi.', english: 'I drink coffee every day.' } },
+        { hanzi: '学习', pinyin: 'xué xí', english: 'to study; to learn', example: { hanzi: '我学习汉语。', pinyin: 'wǒ xué xí hàn yǔ.', english: 'I study Mandarin.' } },
+        { hanzi: '汉语', pinyin: 'hàn yǔ', english: 'Mandarin Chinese (language)', literal: 'Han · language', example: { hanzi: '学习汉语', pinyin: 'xué xí hàn yǔ', english: 'study Mandarin' } },
+        { hanzi: '一起', pinyin: 'yì qǐ', english: 'together', note: '一 yī changes to yì (4th tone) before the 3rd tone qǐ: yì qǐ.', example: { hanzi: '我们一起学习。', pinyin: 'wǒ men yì qǐ xué xí.', english: 'We study together.' } },
+        { hanzi: '在这里', pinyin: 'zài zhè lǐ', english: 'here; at here', literal: 'at · here', example: { hanzi: '我在这里学习。', pinyin: 'wǒ zài zhè lǐ xué xí.', english: 'I study here.' } },
+      ],
+      concepts: [
+        {
+          hanzi: '我每天喝咖啡。',
+          pinyin: 'wǒ měi tiān hē kā fēi',
+          literal: 'I · every day · drink · coffee',
+          english: 'I drink coffee every day.',
+          note: 'Mandarin word order is Subject + Time + Verb + Object. Time words like 每天 (every day), 今天 (today), and 明天 (tomorrow) sit after the subject and before the verb. Do not put them at the end as in English: not 我喝咖啡每天.',
+          example: { hanzi: '我每天学习汉语。', pinyin: 'wǒ měi tiān xué xí hàn yǔ.', english: 'I study Mandarin every day.' },
+        },
+        {
+          hanzi: '我在这里学习。',
+          pinyin: 'wǒ zài zhè lǐ xué xí',
+          literal: 'I · at · here · study',
+          english: 'I study here.',
+          note: 'Place phrases with 在 (zài) also come before the verb: Subject + [在 + place] + Verb. 我在这里学习 = “I study here”, not 我学习在这里. Combine time and place: Subject + Time + Place + Verb: 我每天在这里学习 = “I study here every day.” 一起 yì qǐ (together) also goes before the verb.',
+          example: { hanzi: '我们一起学习。', pinyin: 'wǒ men yì qǐ xué xí.', english: 'We study together.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 0 },
+        {
+          kind: 'pinyin',
+          vocabIndex: 2,
+          options: [{ pinyin: 'hàn yǔ' }, { pinyin: 'hán yǔ' }, { pinyin: 'hàn yú' }, { pinyin: 'hān yǔ' }],
+          correctIndex: 0,
+          prompt: 'Listen. Which Pinyin matches what you hear?',
+          explanation: '汉 hàn is 4th tone, and 语 yǔ is 3rd tone.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'I study Mandarin every day.',
+          parts: [
+            { hanzi: '我', pinyin: 'wǒ' },
+            { hanzi: '每天', pinyin: 'měi tiān' },
+            { hanzi: '学习', pinyin: 'xué xí' },
+            { hanzi: '汉语', pinyin: 'hàn yǔ' },
+          ],
+          punctuation: '。',
+          note: 'Subject (我) + Time (每天) + Verb (学习) + Object (汉语).',
+        },
+      ],
+      matchIndices: [0, 1, 2, 3],
+      dialogue: {
+        line: { hanzi: '你每天学习什么？', pinyin: 'nǐ měi tiān xué xí shén me?', english: 'What do you study every day?' },
+        options: [
+          { hanzi: '我每天学习汉语。', pinyin: 'wǒ měi tiān xué xí hàn yǔ.', english: 'I study Mandarin every day.' },
+          { hanzi: '我每天喝咖啡。', pinyin: 'wǒ měi tiān hē kā fēi.', english: 'I drink coffee every day.' },
+          { hanzi: '我在这里。', pinyin: 'wǒ zài zhè lǐ.', english: 'I am here.' },
+          { hanzi: '明天再见。', pinyin: 'míng tiān zài jiàn.', english: 'See you tomorrow.' },
+        ],
+        correctIndex: 0,
+        explanation: 'What do you study? 我每天学习汉语 = “I study Mandarin every day.” Keep the time word (每天) before the verb.',
+      },
+    }),
+
+    defineLesson({
+      id: 'module-5-lesson-2',
+      moduleId: 'module-5',
+      title: '不 bù vs 没有 méi yǒu',
+      hanziTitle: '不 和 没有',
+      description: 'Say what you do not do with 不 bù, and what you do not have or did not do with 没有 méi yǒu.',
+      vocab: [
+        { hanzi: '有', pinyin: 'yǒu', english: 'to have; there is', example: { hanzi: '我有咖啡。', pinyin: 'wǒ yǒu kā fēi.', english: 'I have coffee.' } },
+        { hanzi: '没有', pinyin: 'méi yǒu', english: 'not have; did not (past)', literal: 'not · have', note: '没有 negates 有 yǒu: 我没有钱 (I do not have money). It also negates a past action: 我没有去 (I did not go). Before a verb, 没有 can be shortened to 没 méi: 我没去.', example: { hanzi: '我没有钱。', pinyin: 'wǒ méi yǒu qián.', english: 'I do not have money.' } },
+        { hanzi: '喜欢', pinyin: 'xǐ huan', english: 'to like', note: '欢 huan is neutral tone in 喜欢: xǐ huan.', example: { hanzi: '我喜欢喝茶。', pinyin: 'wǒ xǐ huan hē chá.', english: 'I like drinking tea.' } },
+        { hanzi: '喝酒', pinyin: 'hē jiǔ', english: 'to drink alcohol', literal: 'drink · alcohol', example: { hanzi: '我不喝酒。', pinyin: 'wǒ bù hē jiǔ.', english: 'I do not drink alcohol.' } },
+        { hanzi: '但是', pinyin: 'dàn shì', english: 'but', example: { hanzi: '我喜欢喝茶，但是我不喝咖啡。', pinyin: 'wǒ xǐ huan hē chá, dàn shì wǒ bù hē kā fēi.', english: 'I like tea, but I do not drink coffee.' } },
+      ],
+      concepts: [
+        {
+          hanzi: '我不喝酒。',
+          pinyin: 'wǒ bù hē jiǔ',
+          literal: 'I · not · drink · alcohol',
+          english: 'I do not drink alcohol.',
+          note: 'Use 不 bù before verbs and adjectives for present, future, or habitual ideas: 我不喝咖啡 (I do not drink coffee), 他不忙 (He is not busy), 我不去 (I am not going). Remember: 不 becomes bú before a 4th tone (bú shì, bú qù), but stays bù before tones 1, 2, and 3 (bù hē, bù lái, bù hǎo). Exception: 有 yǒu is always negated with 没有 méi yǒu, never 不有.',
+          example: { hanzi: '我不喝咖啡。', pinyin: 'wǒ bù hē kā fēi.', english: 'I do not drink coffee.' },
+        },
+        {
+          hanzi: '我没有钱 · 我没有去',
+          pinyin: 'wǒ méi yǒu qián · wǒ méi yǒu qù',
+          literal: 'I · not-have · money · I · not-have · go',
+          english: 'I do not have money. · I did not go.',
+          note: '没有 méi yǒu negates 有 yǒu (“to have”): 我没有钱 (I do not have money). It also negates a past action: 我没有去 (I did not go). Before a verb, 没有 can be shortened to 没 méi: 我没去. 但是 dàn shì = “but”: 我喜欢喝茶，但是我不喝咖啡.',
+          example: { hanzi: '我没有钱。', pinyin: 'wǒ méi yǒu qián.', english: 'I do not have money.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 1 },
+        {
+          kind: 'custom',
+          audio: { hanzi: '我不喝酒。', pinyin: 'wǒ bù hē jiǔ', english: 'I do not drink alcohol.' },
+          options: [{ pinyin: 'wǒ bù hē jiǔ' }, { pinyin: 'wǒ bú hē jiǔ' }, { pinyin: 'wǒ bù hè jiǔ' }, { pinyin: 'wǒ bù hē jiù' }],
+          correctIndex: 0,
+          prompt: 'Listen. Which Pinyin matches what you hear?',
+          explanation: '不 bù stays 4th tone before 喝 hē (1st tone). 喝 hē is 1st tone, and 酒 jiǔ is 3rd tone.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'I do not have coffee.',
+          parts: [
+            { hanzi: '我', pinyin: 'wǒ' },
+            { hanzi: '没有', pinyin: 'méi yǒu' },
+            { hanzi: '咖啡', pinyin: 'kā fēi' },
+          ],
+          punctuation: '。',
+          note: 'Negate 有 yǒu with 没有 méi yǒu: 我有咖啡 → 我没有咖啡。',
+        },
+      ],
+      matchIndices: [0, 1, 2, 4],
+      dialogue: {
+        line: { hanzi: '你喝咖啡吗？', pinyin: 'nǐ hē kā fēi ma?', english: 'Do you drink coffee?' },
+        options: [
+          { hanzi: '不，我不喝咖啡。我喜欢喝茶。', pinyin: 'bù, wǒ bù hē kā fēi. wǒ xǐ huan hē chá.', english: 'No, I do not drink coffee. I like tea.' },
+          { hanzi: '是的，我没有钱。', pinyin: 'shì de, wǒ méi yǒu qián.', english: 'Yes, I have no money.' },
+          { hanzi: '我在咖啡馆。', pinyin: 'wǒ zài kā fēi guǎn.', english: 'I am at the café.' },
+          { hanzi: '明天再见。', pinyin: 'míng tiān zài jiàn.', english: 'See you tomorrow.' },
+        ],
+        correctIndex: 0,
+        explanation: 'Answer a yes/no question with 不 (no) or 是 / 是的 (yes), then give the detail: 我不喝咖啡 = “I do not drink coffee.”',
+      },
+    }),
+
+    defineLesson({
+      id: 'module-5-lesson-3',
+      moduleId: 'module-5',
+      title: 'Completed Action 了 le',
+      hanziTitle: '了 和复习',
+      description: 'Use 了 le to say an action is complete, then put the patterns together.',
+      vocab: [
+        { hanzi: '了', pinyin: 'le', english: 'completed-action particle', note: '了 le is neutral tone. Put it right after the verb to show the action is complete: 我吃了 (I ate / I have eaten).', example: { hanzi: '我吃了。', pinyin: 'wǒ chī le.', english: 'I ate. / I have eaten.' } },
+        { hanzi: '吃了', pinyin: 'chī le', english: 'ate; have eaten', example: { hanzi: '我吃了米饭。', pinyin: 'wǒ chī le mǐ fàn.', english: 'I ate rice.' } },
+        { hanzi: '去了', pinyin: 'qù le', english: 'went; have gone', example: { hanzi: '我去了咖啡馆。', pinyin: 'wǒ qù le kā fēi guǎn.', english: 'I went to the café.' } },
+        { hanzi: '买了', pinyin: 'mǎi le', english: 'bought; have bought', example: { hanzi: '我买了咖啡。', pinyin: 'wǒ mǎi le kā fēi.', english: 'I bought coffee.' } },
+        { hanzi: '已经', pinyin: 'yǐ jīng', english: 'already', example: { hanzi: '我已经吃了。', pinyin: 'wǒ yǐ jīng chī le.', english: 'I have already eaten.' } },
+        { hanzi: '还没', pinyin: 'hái méi', english: 'not yet', literal: 'still · not', note: '还没 hái méi + verb = “not yet”. Do not add 了 le after 还没. To negate a completed action, use 没有: 我没有吃 (I did not eat).', example: { hanzi: '我还没吃。', pinyin: 'wǒ hái méi chī.', english: 'I have not eaten yet.' } },
+      ],
+      concepts: [
+        {
+          hanzi: '我吃了米饭。',
+          pinyin: 'wǒ chī le mǐ fàn',
+          literal: 'I · eat · completed · rice',
+          english: 'I ate rice. / I have eaten rice.',
+          note: 'Put 了 le right after the verb to show the action is complete or happened: 我吃了 (I ate), 我买了咖啡 (I bought coffee), 我去了咖啡馆 (I went to the café). 了 is neutral tone. It does not change for he, she, or they.',
+          example: { hanzi: '我买了咖啡。', pinyin: 'wǒ mǎi le kā fēi.', english: 'I bought coffee.' },
+        },
+        {
+          hanzi: '我已经吃了。',
+          pinyin: 'wǒ yǐ jīng chī le',
+          literal: 'I · already · eat · completed',
+          english: 'I have already eaten.',
+          note: '已经 yǐ jīng means “already” and often pairs with 了 le. To say “not yet”, use 还没 hái méi + verb (no 了): 我还没吃 (I have not eaten yet). To negate a completed action, use 没有: 我没有吃 (I did not eat).',
+          example: { hanzi: '我还没吃。', pinyin: 'wǒ hái méi chī.', english: 'I have not eaten yet.' },
+        },
+      ],
+      listening: [
+        { kind: 'meaning', vocabIndex: 2 },
+        {
+          kind: 'custom',
+          audio: { hanzi: '我已经吃了。', pinyin: 'wǒ yǐ jīng chī le', english: 'I have already eaten.' },
+          options: [
+            { pinyin: 'wǒ yǐ jīng chī le', english: 'I have already eaten.' },
+            { pinyin: 'wǒ hái méi chī', english: 'I have not eaten yet.' },
+            { pinyin: 'wǒ chī le', english: 'I ate.' },
+            { pinyin: 'wǒ méi yǒu chī', english: 'I did not eat.' },
+          ],
+          correctIndex: 0,
+          mode: 'both',
+          prompt: 'Listen. Which sentence do you hear?',
+          explanation: '已经 yǐ jīng = already. 了 le marks the completed action. 已经…了 together sounds natural: wǒ yǐ jīng chī le.',
+        },
+      ],
+      builders: [
+        {
+          promptEnglish: 'I have already eaten.',
+          parts: [
+            { hanzi: '我', pinyin: 'wǒ' },
+            { hanzi: '已经', pinyin: 'yǐ jīng' },
+            { hanzi: '吃', pinyin: 'chī' },
+            { hanzi: '了', pinyin: 'le' },
+          ],
+          punctuation: '。',
+          note: '已经 yǐ jīng (already) comes before the verb. 了 le comes right after the verb.',
+        },
+      ],
+      matchIndices: [0, 1, 2, 3],
+      dialogue: {
+        line: { hanzi: '你吃了吗？', pinyin: 'nǐ chī le ma?', english: 'Have you eaten?' },
+        options: [
+          { hanzi: '我还没吃。', pinyin: 'wǒ hái méi chī.', english: 'I have not eaten yet.' },
+          { hanzi: '我是美国人。', pinyin: 'wǒ shì měi guó rén.', english: 'I am American.' },
+          { hanzi: '现在三点。', pinyin: 'xiàn zài sān diǎn.', english: 'It is three o’clock.' },
+          { hanzi: '明天再见。', pinyin: 'míng tiān zài jiàn.', english: 'See you tomorrow.' },
+        ],
+        correctIndex: 0,
+        explanation: '还没 + verb = “not yet”: 我还没吃 = “I have not eaten yet.” Do not add 了 after 还没.',
+      },
+    }),
+  ],
+};
